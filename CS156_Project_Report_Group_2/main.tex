@@ -1,0 +1,540 @@
+\documentclass[12pt,a4paper]{cibb}
+
+% Fallback definition for missing \@ordinalM
+\makeatletter
+\providecommand{\@ordinalM}[2]{#1}
+\makeatother
+
+\usepackage{subfigure,graphicx}
+\usepackage{amsmath,amsfonts,latexsym,amssymb,euscript,xr}
+\usepackage{booktabs}
+\usepackage[nodayofweek]{datetime}
+\usepackage{hyperref}
+\usepackage{fmtcount}
+\usepackage[english]{datenumber}
+\usepackage[absolute]{textpos}
+
+
+
+\usepackage[table]{xcolor}
+\usepackage{color,colortbl,tabularx}
+\usepackage{float}
+
+\usepackage[english]{babel}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{amsmath,amsfonts,amsthm}
+% \usepackage[pdftex]{graphicx}
+\usepackage{pifont}
+
+\def\red{\color{red}}
+\def\black{\color{black}}
+\def\blue{\color{blue}}
+\def\magenta{\color{magenta}}
+
+
+
+\definecolor{LightBlue}{rgb}{0.88,0.9,0.9}
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+\title{\Large $\ $\\ \bf Activity Reminder for Human Activity Recognition with SmartPhones Dataset}
+
+\author{\large Zach Bernales, Thi Dao Nguyen Pham, Benny Chen, Dickson Voong, Fawaaz Ahamed}
+
+\bigskip
+
+
+
+\begin{document}
+
+\renewcommand{\thefootnote}{}
+\footnotetext{\small{Article version: \datedate $\;$ h\currenttime  $\;$ CET}}
+
+
+\thispagestyle{myheadings}
+\pagestyle{myheadings}
+\markright{\tt Proceedings of CS 156, Fall 2025}%check year
+
+
+\section{Introduction}
+\label{sec:Introduction }
+
+With the combination of artificial intelligence and embedded sensors on smartphones, it became possible to classify human activity recognition (HAR) with great accuracy. Since the majority of people carry their smartphones with them throughout the day, the data from these sensors can be used to train a model proficient in keeping track of the user’s activity and sending them a personalized reminder; suggesting the user to transition to a different activity. For example, if the model recognizes the user has been sitting for a long period of time, it will suggest the user to stand or walk. This is a basic reminder since reminders can become more complex as the model learns the daily patterns of the user. Such reminders could greatly benefit the general public as well as healthcare professionals who need to monitor their patients. 
+
+\section{Literature Review}
+\label{sec:Literature Review }
+
+\noindent
+\textbf{Luwe, Y. J., Lee, C. P., \& Lim, K. M. (2022).} 
+This paper proposes a hybrid deep learning model combining a one-dimensional Convolutional Neural Network (1D-CNN) with a Bidirectional Long Short-Term Memory (BiLSTM) network for wearable sensor-based human activity recognition. The 1D-CNN extracts high-level features directly from time series sensor data, while the BiLSTM captures long-range temporal dependencies in both directions, preserving past and future context. The model was evaluated on three datasets, UCI-HAR, Motion Sense, and Single Accelerometer, achieving up to 100\% accuracy and outperforming traditional approaches. Limitations include higher computational cost and lower accuracy for activities with high inter-class similarity. This study supports our project by demonstrating the benefits of hybrid architectures in modeling sequential sensor data for HAR.
+
+\bigskip
+
+\noindent
+\textbf{Anguita, D., Ghio, A., Oneto, L., Parra, X., \& Reyes-Ortiz, J. L. (2013).} 
+This paper presents a publicly available Human Activity Recognition (HAR) dataset collected using the inertial sensors of a Samsung Galaxy S II smartphone, designed to enable unobtrusive and affordable activity monitoring in everyday settings. The study involved 21 adult volunteers (ages 19–48) performing six Activities of Daily Living, walking, walking upstairs, walking, downstairs, sitting, standing, and laying while wearing the smartphone at the waist. The accelerometer and gyroscope measured 3-axis motion at 50Hz, and signals were preprocessed with noise reduction filters before being segmented into fixed 2.56-second windows with 50\% overlap. From each window, researchers computed time- and frequency-domain metrics such as mean, standard deviation, correlation, autoregression coefficients, and frequency energy, resulting in 561 features per sample. A multi-class Support Vector Machine classifier with a Gaussian kernel was trained using 70\% of the data and evaluated on the remaining 30\%, achieving an overall accuracy of 96\% across all six activities. Dynamic activities like walking were recognized very accurately, whereas static postures, particularly sitting vs. standing, were more frequently confused due to similar movement patterns and the phone’s waist position. The authors highlight that this smartphone-based approach performs comparably to systems using specialized wearable sensors, demonstrating strong potential for real-time, everyday activity monitoring. However, they acknowledge limitations including challenges distinguishing non-dynamic activities, the battery and computation cost of continuous sensing, and the need for improvements in real-world generalization. The dataset was made publicly accessible through the UCI Machine Learning Repository to support further HAR research.
+
+
+\bigskip
+
+\noindent
+\textbf{Bampis, E., Chau, V., Letsios, D., Lucarelli, G., Milis, I., \& Zois, G. (2014).} 
+This paper proposes an energy-efficient scheduling strategy for MapReduce jobs in cloud environments to reduce power consumption during big data processing. Traditional schedulers often prioritize performance, leaving machines underutilized and consuming unnecessary energy. The proposed method uses workload prediction and task consolidation to dynamically scale active nodes based on demand, reducing energy use by 22–35\% in Hadoop workloads. While focused on cloud scheduling rather than HAR, the study emphasizes energy-aware computing, a concept relevant to our project, which aims to maintain accuracy while optimizing computational efficiency for mobile activity recognition.
+
+\bigskip
+
+\noindent
+\textbf{Jeong, C. Y., \& Kim, M. (2019).} 
+This paper proposes an energy-efficient human activity recognition (HAR) method that combines segment-level change detection with a lightweight deep learning classifier. Traditional HAR systems continuously classify sensor data, which wastes energy when activities change slowly. To address this, the authors introduce a two-stage approach: a low-overhead change detection module monitors accelerometer and gyroscope signals to identify likely activity transitions, and only when a change is detected is a Fully Convolutional Network (FCN) invoked to classify the activity. Evaluations on public HAR datasets demonstrated that their method achieves similar accuracy to conventional CNN-based classifiers while using only about 10\% of the network parameters. Importantly, experiments on embedded platforms showed up to 6.5 times energy savings compared to standard CNN approaches, highlighting its efficiency for mobile and wearable devices. Limitations include testing primarily in controlled datasets rather than real-world smartphone deployment, reliance on accurate change detection, and recognition of only a limited set of activities. This work is relevant to our HAR project because it illustrates a practical strategy for reducing energy consumption while maintaining responsiveness in continuous, real-time activity recognition on battery-constrained devices.
+
+\bigskip
+
+\noindent
+\textbf{K. Pandey, S. Priyanka \& A. Dwivedi. (2025).} 
+This paper discusses the use of an ai based model to predict human activity through sensors to support ill patients. Data is collected using various sensors placed around the participants’ body, some body worn like a belt sensor and some hand held like a phone. Some of the collected data include accelerometer readings, blood pressure, lung sound, and more. One outcome of this research is a human activity recognition and fall detection model. Through the use of algorithms such as bayesian network, neural network, and decision trees, the model is able to detect if the motions the patient is doing is abnormal and warn their caretaker. This model can be extended to other fields such as sports and virtual reality. The largest constraint of this research is the difficulty of data collection, which is due to another constraint, the lack of powerful wearable sensors. These limitations will be minimized as wearable technology improves.
+
+\bigskip
+
+\noindent
+\textbf{S. S, C. H. Basha, V. S, M. Vignesh, N. N. Baalakumar \& M. Saravanan. (2025).} 
+This study focuses on the use of graphene based wearable sensors for patient monitoring. It highlights how the flexible and biocompatible material of graphene is well suited for continuous monitoring of the patients. They collected data on the device’s energy consumption compared to the number of inferences or predictions it makes, as well as recording its performance in determining abnormal states in the patient. It shows us that graphene based sensors perform well in data collection and the monitoring of users’ physical activity for anomaly detection. The limitations of this study are its current limited scale, and needs to be tested in larger samples.
+
+\bigskip
+
+\noindent
+\textbf{G. Ji, C. Msigwa, D. Bernard, G. Lee, J. Woo \& J. Yun. (2023).} 
+This study shows us a method of data collection with the use of wearables such as smart watches and smartphones. Wearable sensors are able to transmit data on accelerometer, gyroscope, pressure, and heart rate, whereas smartphones can record accelerometer, gyroscope, pressure sensor, and light sensor. 300 participants used these tools regularly over the course of 60 days to gather information on activities and sleep time to help better understand the effects of daily activity in terms of health. Data is processed to measure the effectiveness of smartphone based data collection compared to wearable devices. Limitations include limited sample size of the study.
+
+\bigskip
+
+\noindent
+\textbf{P. Tokas, V. B. Semwal \& S. Jain. (2025).} 
+This paper explains the use of a deep learning model for human activity recognition. The model was trained based on two independent datasets, one using muscle activity signals, and one using motion signals. Data is preprocessed through a bandpass filter, trained using 3-fold cross validation, and optimized with pruning. Sample evaluations show an extremely high average accuracy, precision, recall, and f1-score of greater than 97\%. It expects to see use in helpful rehabilitation for the injured. Current limitations are that its usage is currently only in control environments, and studies only lower limb activities.
+
+\bigskip
+
+\noindent
+\textbf{Hussain, I., Jany, R., Boyer, R., Azad, A., Alyami, S. A., Se, J. P., Hasan, M. M., \& Md, A. H. (2023).} 
+This article investigates the usage of electroencephalography (EEG), which discerns human behaviors through neurological responses during cognitive and motor tasks, with machine learning. By using an EEG-based model, it categorized everyday activities and analyzed which features had the most influence on each activity. After a study with 75 healthy individuals with no prior neurological disorders, it was found that Random forest and Gradient Boosting models performed the best at distinguishing human activities. The results of this study are used to help improve activity monitoring, particularly in the healthcare environment.
+
+\bigskip
+
+\noindent
+\textbf{Yusuf, A. K., Imaduddin, S., Singh, Y. P., Wajid, M., Usman, M., \& Abbas, M. (2023).} 
+By using the micro electronic mechanical systems (MEMS) sensor technology in smartphones, the ability to identify and recognize human activity greatly improved. This study tested multiple machine and deep learning models such as Random Forest Classifier and K-Nearest Neighbors to classify nine different motion activities. The study showed the deep learning model Bidirectional Long-Short-Term Memory, a classification model that handles sequential motion data, had the highest accuracy of 98.1\% after hyperparameter fine-tuning. With such high accuracy, this model can be continued to be improved on while being used to classify human activities.
+
+\bigskip
+
+\noindent
+\textbf{Rani, G. J., Hashmi, M. F., \& Gupta, A. (2023).} 
+Electromyography (EMG), an electrical signal produced by muscle cells to assess muscle activity, is a metric that healthcare workers use to diagnose conditions and monitor patients’ progression. With the help of artificial intelligence, classifications of biomedical signals have greatly improved. EMG cells can be categorized into two groups, surface electrodes (sEMG) and needle electrodes (iEMG). The study showed that sEMG were the best for human activity recognition because their non-invasiveness and ease of acquisition can allow for real-time monitoring. Classification ML and DL methods worked best for EMG, but further improvements regarding feature extraction and classification are needed to improve accuracy.
+
+\bigskip
+
+\noindent
+\textbf{Alarfaj, M., Al Madini, A., Alsafran, A., Farag, M., Chtourou, S., Afifi, A., Ahmad, A., Al Rubayyi, O., Al Harbi, A., \& Al Thunaian, M. (2024).} 
+The sensors used in this study include accelerometers, gyroscopes, and barometers. Using a CNN model, the accuracy for classifying human activities greatly increased compared to using a conventional classification model such as SVM. As a result, the inclusion of sensors would greatly benefit those who want to track their activities. 
+
+\bigskip
+
+\noindent
+\textbf{Ordóñez, Francisco Javier, \& Daniel Roggen. (2016).} 
+This study presents a deep learning model called DeepConvLSTM that combines Convolutional Neural Networks (CNNs) and Long Short-Term Memory (LSTM) layers for human activity recognition using wearable sensors. The CNN layers learn important motion features from time-series data, while the LSTM layers capture how activities change over time. The model was tested on two public datasets, OPPORTUNITY and Skoda, and achieved higher accuracy than traditional deep learning models, improving results by up to 9\%. This approach reduces the need for manual feature engineering and works well with data from accelerometers and gyroscopes. However, the experiments were done in controlled environments with multiple sensors, making it less practical for everyday smartphone use, and the model is more computationally demanding, which could limit its real-time mobile applications.
+
+\bigskip
+
+\noindent
+\textbf{Vavoulas, George, Christos Chatzaki, Theodoros Malliotakis, Manolis Pediaditis, and Manolis Tsiknakis. (2016).} 
+This paper presents the MobiAct dataset, which was created to support human activity recognition (HAR) and fall detection using smartphones. The researchers collected data from 57 volunteers who performed daily activities such as walking, sitting, standing, and jogging, as well as simulated four different types of falls. The data was recorded using a smartphone’s accelerometer, gyroscope, and orientation sensors at a sampling rate of 20 Hz. Machine learning models, including Logistic Regression, Decision Trees, and Neural Networks, were trained on features extracted from 5-second windows of sensor data. The best model achieved around 99\% accuracy for activity classification. The study shows that smartphones alone can effectively detect human activities and falls without the need for expensive wearable devices. However, all falls in the dataset were simulated by younger participants, which may not perfectly represent real falls in older adults.
+
+\bigskip
+
+\noindent
+\textbf{Nahum-Shani, Inbal, Shawna N. Smith, Bonnie J. Spring, Linda M. Collins, Katie Witkiewitz, Ambuj Tewari, and Susan A. Murphy. (2017).} 
+This paper presents the framework of “Just-in-Time Adaptive Interventions” (JITAIs) — mobile/sensing‐based systems that deliver support at the right time, in the right way, adapted to a person’s current state and context. It defines the six core components (distal outcome, proximal outcomes, decision points, tailoring variables, intervention options, decision rules) and articulates design principles for each, such as identifying states of vulnerability/opportunity, determining decision timing, monitoring receptivity, and adapting to reduce intervention fatigue. The paper emphasizes that while mobile sensing and intervention delivery technologies are advancing, many behavioral/health theories remain static and need to evolve with dynamic models.
+
+\bigskip
+
+\noindent
+\textbf{Owusu, Emmanuel, Isaac Acquah, Michael A. Asare, and Benjamin A. Yeboah. (2025).} 
+This paper presents LiteFallNet, a modern deep learning framework developed for efficient and accurate real-time fall detection using smartphone sensors such as the accelerometer, gyroscope, and magnetometer. The model combines several advanced components—Depthwise Separable Convolution, Temporal Convolutional Networks (TCN), Gated Recurrent Units (GRU), and Squeeze-and-Excitation (SE) blocks—to effectively learn both spatial and temporal patterns in motion data while maintaining a lightweight design suitable for mobile devices. The researchers evaluated the model using the FallAllD and UMAFall datasets, achieving impressive results: 97.81\% accuracy, 98.55\% recall, a 97.88\% F1-score, and a 99.33\% AUC. Despite its strong performance, the model is compact—only 0.312 MB in size—with an average inference time of 7.07 milliseconds, demonstrating its capability for on-device, real-time detection. The authors also utilized 1-D Grad-CAM and LIME techniques to enhance model transparency by visualizing how the network identifies falls. While the experiments were mostly conducted on controlled datasets with simulated falls, limiting its generalization to real-world conditions, the approach still offers a significant contribution to mobile fall detection research. 
+
+\bigskip
+
+\noindent
+\textbf{Yan, Y., Liao, T., Zhao, J., Wang, J., Ma, L., Lv, W., Xiong, J., \& Wang, L. (2022).}  
+This paper introduces a deep transfer learning approach utilizing a Residual Graph Convolutional Neural Network (ResGCNN) for sensor-based Human Activity Recognition (HAR). The model captures spatial relationships between sensors and leverages transfer learning to improve generalization across domains. Experiments were conducted on the PAMAP2 and mHealth datasets, achieving over 98\% accuracy. The ResGCNN architecture effectively models inter-sensor dependencies and mitigates performance loss when training and testing across different datasets. This study is relevant to our project as it demonstrates how graph neural networks can enhance sensor data modeling. However, the model’s complexity and reliance on large computing resources limit its applicability for real-time mobile implementations.
+
+\bigskip
+
+\noindent
+\textbf{Challa, S. K., Kumar, A., \& Semwal, V. B. (2022).}  
+This study proposes a hybrid deep learning model combining multibranch Convolutional Neural Networks (CNNs) and Bidirectional Long Short-Term Memory networks (BiLSTMs) for wearable sensor-based HAR. The multibranch CNN extracts spatial-temporal features at multiple time scales, while the BiLSTM captures sequential dependencies in both temporal directions. The model was evaluated on three benchmark datasets—WISDM, UCI-HAR, and PAMAP2—achieving accuracies above 94\%. The authors report that the multibranch design enhances feature diversity and improves recognition accuracy compared to single-stream CNN or RNN models. This study directly supports our project’s hybrid modeling direction, highlighting the strength of CNN-BiLSTM architectures for time-series motion data. Limitations include high computational complexity and lack of validation on real-world smartphone data.
+
+\bigskip
+
+\noindent
+\textbf{Lalwani, P., \& Ganeshan, R. (2024).}  
+This paper presents a CNN-BiLSTM-GRU hybrid deep learning model for HAR using mobile sensor data. The hybrid model combines convolutional layers for local feature extraction with BiLSTM and GRU layers for modeling complex temporal dependencies. This integration improves both spatial and temporal representation, achieving up to 99.7\% accuracy on the WISDM dataset. The paper emphasizes optimization techniques such as batch normalization and dropout regularization to enhance performance stability. This research aligns with our project by demonstrating how deeper hybrid architectures can further improve sequential modeling of human motion. However, its experiments relied on preprocessed datasets under controlled conditions, and the model’s computational cost may limit deployment on energy-constrained wearable devices.
+
+\bigskip
+
+\noindent
+\textbf{Fiori, M., Mor, D., Civitarese, G., \& Bettini, C. (2025).}  
+This research proposes GNN-XAR, an explainable graph neural network for activity recognition in smart home environments. GNN-XAR dynamically constructs graphs from sensor activation sequences, capturing both spatial and temporal relationships between sensors. The model achieves high recognition accuracy while incorporating explainable AI techniques to visualize how specific sensors contribute to each prediction. The framework successfully maintains interpretability without significantly reducing accuracy. This study informs our project through its emphasis on explainable graph-based models, although its focus on environmental sensors makes it less directly applicable to wearable HAR.
+
+\section{Dataset Exploration}
+\label{sec:Dataset Exploration }
+
+The Human Activity Recognition (HAR) dataset used in this project is derived from a subset of the original UCI HAR dataset, containing sensor data from 30 participants aged 19 to 48 years. Each participant performed six daily activities: walking, walking upstairs, walking downstairs, sitting, standing, and laying. While doing these activities, they carried a waist-mounted smartphone equipped with a 3-axis accelerometer and gyroscope. The smartphone recorded motion data at 50 Hz, and signals were preprocessed using noise filters and segmented into fixed windows of 2.56 seconds with 50\% overlap.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Dataset Characteristics}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Feature} & \textbf{Description} \\
+\hline
+Number of Participants & 30 volunteers \\
+\hline
+Days per Participant & Multiple sessions over several days \\
+\hline
+Demographic Diversity & Age: 19–48 years; includes both male and female participants \\
+\hline
+Total Labeled Records & 10,299 activity instances\\
+\hline
+Activity Labels & Walking, Walking Upstairs, Walking Downstairs, Sitting, Standing, Laying \\
+\hline
+Missing Values & None detected \\
+\hline
+\end{tabular}
+\end{table}
+
+Exploratory analysis using \texttt{data.groupby('subject')} confirmed that each subject contributed roughly similar numbers of samples, with activity counts ranging from about 280 to 400 instances per participant. The dataset is well-balanced across activities, and no missing values were found in any feature. A participant-based 70/30 train-test split was applied to ensure subject independence between training and testing.
+
+Overall, this dataset provides a diverse and well-structured foundation for training and evaluating human activity recognition models.
+
+
+\section{Signal Exploration and Preprocessing}
+
+\subsection{\bf \it Annotated Signal Exploration}
+
+To better understand the underlying sensor behavior, we visualized raw accelerometer signals across six labeled activities: walking, walking upstairs, walking downstairs, sitting, standing, and laying. Each activity produces distinct signal patterns that reflect varying levels of body motion and periodicity. 
+
+As shown in Figure~\ref{fig:signal_exploration}, walking and walking upstairs exhibit periodic oscillations with moderate amplitude, corresponding to rhythmic body movements. Walking downstairs shows slightly more irregular peaks due to impact and variation in gait. In contrast, static activities such as sitting, standing, and laying show low-amplitude, nearly flat signals with minimal fluctuations, reflecting little to no movement. These visualizations confirm that accelerometer readings effectively capture differences in activity intensity and periodic structure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Signal Plots/signalBodyAcc - Copy.png}
+    \includegraphics[width=\textwidth]{Signal Plots/signalGravAcc - Copy.png}
+     \includegraphics[width=\textwidth]{Signal Plots/signalBodyAccJerk - Copy.png}
+      \includegraphics[width=\textwidth]{Signal Plots/signalBodyGyro - Copy.png}
+       \includegraphics[width=\textwidth]{Signal Plots/signalBodyGyroJerk - Copy.png}
+ 
+ \caption{Comparison between raw and filtered accelerometer magnitude signal segments.}
+    \label{fig:signal_exploration}
+\end{figure}
+ 
+\subsection{\bf \it Signal Preprocessing}
+
+Prior to model training, we applied a Savitzky-Golay Filter to our signals, which smoothes the data by removing small, random noises while preserving the signal tendency. Although our data does not have any missing data, if future data in the dataset includes missing values, we prepared it to be handled through linear interpolation. Linear interpolation ensures data continuity in each time series window. 
+
+The ``before and after'' plots in Figure~\ref{fig:signal_exploration} demonstrate the effect of filtering. The filtered signals
+display smoother trajectories with reduced high-frequency noise, while maintaining the overall
+shape and amplitude of activity patterns. This denoising process is crucial for improving model
+generalization, as it minimizes sensitivity to sensor noise and ensures that only meaningful
+motion features contribute to classification. By filtering the raw data this way, we help
+downstream learning algorithms focus on the distinctive dynamics of each activity rather than
+noise artifacts.
+
+
+Overall, signal preprocessing plays a vital role in improving the robustness and accuracy of human activity recognition systems by enhancing signal clarity and preserving essential motion characteristics.
+
+
+\section{Windowing Strategies}
+\label{sec:Windowing}
+
+Human activity recognition (HAR) models are typically trained on short segments of sensor data rather than individual data points. For this study, we evaluated a fixed-size, overlapping sliding window strategy using ten different window lengths: 25, 50, 75, 100, 125, 150, 200, 250, 300, and 350 samples.
+
+We first applied a fixed windowing strategy for various sample activities, but found that this yielded too few segments, even for smaller window sizes. We then pivoted to a sliding window strategy with 50\% overlap for each of our activities, which gave us better results. The results of counting the segments generated for one specific sample activity (Subject 1 --- WALKING) are summarized in Table~\ref{tab:window_segments}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{c c}
+\toprule
+\textbf{Window Size (samples)} & \textbf{Segments Generated} \\
+\midrule
+\rowcolor{LightBlue} 25 & 6 \\
+50 & 2 \\
+\rowcolor{LightBlue} 75 & 1 \\
+100 and above & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Number of segments produced for different window sizes. Larger windows failed to produce valid segments because activity durations often fall below the window size.}
+\label{tab:window_segments}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{windowSegments.png}
+\caption{Sensor signal segments for Subject 1 (WALKING) under different fixed window sizes. 
+Smaller windows (e.g., 25 samples) produce multiple short segments that often fail to capture 
+a full motion cycle, while larger windows (100 samples or greater) fail to generate valid segments 
+because activity durations are shorter than the window length. A 75-sample window was selected 
+as the optimal balance, capturing approximately one gait cycle per segment.}
+\label{fig:window_comparison}
+\end{figure}
+
+Based on the results that were generated for 12 difference sample activities, we selected a window size of 75 samples as the best compromise. The benefits of this choice are summarized in Table~\ref{tab:window_benefits}.
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{0.9\textwidth}{lX}
+\toprule
+\textbf{Benefit} & \textbf{Reason} \\
+\midrule
+\rowcolor{LightBlue} Captures full gait cycle & Walking is rhythmic, with typical cycles of approximately 1.5~seconds. \\
+Stronger motion context & Provides better class separability by including more temporal information. \\
+\rowcolor{LightBlue} Widely used in HAR research & Common window lengths are 2--3~seconds at 50~Hz sampling rate. \\
+Supports deep learning models & Artificial Neural Networks (ANNs) can better learn sequential structure from full motion segments. \\
+\bottomrule
+\end{tabularx}
+\caption{Rationale for selecting window size of 75 samples.}
+\label{tab:window_benefits}
+\end{table}
+
+\subsection{\bf \it Relevance to Classical ML vs. ANN Models}
+In this project, both classical machine learning (ML) and artificial neural network (ANN) models are applied, and the windowing strategy affects each differently:
+
+\begin{itemize}
+    \item \textbf{Classical ML:} Features are extracted from each window, including statistics such as mean, variance, and signal magnitude area. These handcrafted features are then fed into models like Decision Trees, Random Forests, or Support Vector Machines. The chosen window size balances sufficient temporal information for accurate feature computation with the number of training samples.
+    
+    \item \textbf{ANN Models:} Windows of raw sensor data are used directly as input. ANNs, such as feedforward, convolutional, or recurrent networks, can automatically learn temporal patterns within each window. A window size of 75 samples ensures that a full motion cycle (e.g., one gait cycle for walking) is captured, which improves the ability of the ANN to distinguish similar activities.
+\end{itemize}
+
+Smaller windows (25--50 samples) produced more segments but often lacked full motion context, which can reduce classification accuracy for visually similar activities (e.g., walking upstairs vs. downstairs). A window size of 75 samples provides a balanced trade-off between temporal resolution and training sample availability for both modeling approaches.
+
+
+\section{Feature Extraction}
+\label{sec:Feature}
+
+For our activity recognition dataset, we extracted both \textbf{time-domain} and \textbf{frequency-domain} features from overlapping windows of raw accelerometer signals (window size = 75 samples, 50\% overlap). Time-domain features included the \textit{mean}, \textit{standard deviation (SD)}, \textit{root mean square (RMS)}, and \textit{zero-crossing rate (ZCR)} for each of the three axes (X, Y, Z), capturing basic statistical properties and signal variability. Frequency-domain features were derived using the \textit{Fast Fourier Transform (FFT)} and consisted of the \textit{dominant frequency}, \textit{spectral energy}, and \textit{spectral entropy}, which characterize periodicity, signal strength, and the complexity of motion, respectively.
+
+Across all six activity classes, a total of 189 feature vectors were extracted. The distribution of windows per activity was relatively balanced, with \texttt{STANDING} and \texttt{LAYING} having slightly more windows due to longer stationary segments (36 windows each) compared to dynamic activities such as \texttt{WALKING\_DOWNSTAIRS} (25 windows). This ensured sufficient coverage for both static and dynamic motions.
+
+Feature importance was evaluated using a preliminary analysis with \textit{Random Forest}, and the resulting bar chart highlighted that time-domain features such as RMS and SD along the X and Y axes were most informative for distinguishing walking-related activities, while frequency-domain features contributed significantly to separating stair climbing and walking on level surfaces. Overall, ZCR along the Y axis, entropy along the X axis, mean along the Y axis, SD along the X axis, and mean along the X axis proved to be the most useful for distinguishing activities. Meanwhile, ZCR in the X and Z axes along with dominant frequency in all axes were found to be the least important. These extracted features provide a rich representation of human motion, capturing both amplitude variations and periodic patterns, which are critical for subsequent machine learning classification.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{featureImportance_RandomForest.png} % Replace with your actual figure path
+    \caption{Feature importance derived from a Random Forest classifier. The most informative features for activity classification are the zero-crossing rate on the Y-axis (zcr\_Y), spectral entropy on the X-axis (spectral\_entropy\_X), and mean/standard deviation features. Time-domain features capture amplitude variations, while frequency-domain features capture periodic patterns in motion.}
+    \label{fig:feature_importance}
+\end{figure}
+
+\section{Modeling}
+\label{sec:Modeling}
+
+We implemented a suite of classical machine learning models to evaluate their performance on the extracted features from our human activity dataset. The models included Decision Tree, Support Vector Machine (SVM) with an RBF kernel, Gaussian Naive Bayes, Random Forest, AdaBoost, and XGBoost. Prior to training, activity labels were encoded numerically using a \textit{LabelEncoder}, and the feature set was standardized with \textit{StandardScaler} to ensure zero mean and unit variance. The dataset was split into training and testing sets using an 80/20 ratio with stratification to maintain class balance.
+
+Each model was trained on the training set and evaluated on the testing set using standard classification metrics including accuracy, precision, recall, and F1-score. Table~\ref{tab:model_results} summarizes the performance of all models. XGBoost achieved the highest accuracy (0.981) and balanced performance across activities, followed by Random Forest (0.963) and SVM (0.963). Decision Tree, AdaBoost, and Naive Bayes showed progressively lower performance, with Naive Bayes achieving the lowest accuracy (0.759). The results indicate that by building on multiple trees or weak classifiers through a process called boosting provides a superior classification for this dataset, likely due to their ability to capture complex interactions between time-domain and frequency-domain features.
+
+\begin{table}[h]
+\centering
+\caption{Performance metrics for classical machine learning models.}
+\label{tab:model_results}
+\rowcolors{2}{LightBlue}{white}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\hline
+Random Forest & 0.963& 0.963& 0.963& 0.963\\
+AdaBoost & 0.889& 0.898& 0.889& 0.890\\
+XGBoost & 0.981& 0.983& 0.981& 0.981\\
+SVM & 0.963& 0.969& 0.963& 0.962\\
+Decision Tree & 0.833& 0.831& 0.833& 0.828\\
+Naive Bayes & 0.759& 0.815& 0.759& 0.766\\
+\hline
+\end{tabular}
+\end{table}
+
+For deep learning, we extended the preprocessing and feature pipeline to prepare sequences suitable for artificial neural network (ANN) models. The input windows were stacked into a 3D array of shape $(\text{num\_windows}, \text{window\_size}, \text{n\_axes})$, where each axis corresponds to X, Y, and Z sensor signals. Each axis was normalized individually by subtracting the mean and dividing by the standard deviation to ensure that all axes contributed equally during training. The resulting input shape for the deep learning model was $(189, 75, 3)$, providing a temporal sequence of sensor readings per window for the ANN. This structured representation preserves the temporal and multivariate nature of the movement data, enabling the model to learn both amplitude variations and cross-axis correlations critical for activity recognition.
+
+After creating the 3D windowed data for deep learning, we converted each window into a flat feature vector so it could be used by our ANN model. We also encoded the activity labels as integers using a LabelEncoder. Finally, we split the data into an 80/20 train–test set with stratification to keep the class distribution balanced. This gave us the formatted inputs needed to train and evaluate the ANN.
+
+
+\section{ANN Model Application}
+\subsection{\bf \it ANN Model Result}
+To test a deep learning approach, we trained a simple fully connected ANN on the flattened windowed accelerometer data. The model used two hidden layers (256 and 128 units) with ReLU activation and dropout for regularization. After training the model for 30 epochs on an 80/20 split, the ANN achieved an accuracy of 0.28, with a weighted F1-score of 0.26. These results were much lower than the classical machine learning models, showing that our basic ANN struggled to learn meaningful patterns from the limited raw sensor windows.
+
+
+\subsection{\bf \it Confusion Matrix}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/ann confusion matrix.png}
+\caption{ANN Confusion Matrix (80/20 split, windowed raw data)}
+\label{ann confusion matrix}
+\end{figure}
+
+The confusion matrix shows that the ANN correctly classified a few samples of some static activities (like SITTING and LAYING), but it struggled heavily with dynamic movements. Activities such as WALKING and WALKING\_DOWNSTAIRS were often misclassified or not recognized at all. This suggests that flattening the time-series windows removes important temporal information that the ANN needs in order to distinguish between similar activities.
+
+\subsection{\bf \it Training Curve Interpretation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/ann training vs validation accuracy.png}
+\caption{ANN Training vs Validation Accuracy}
+\label{ann training vs validation accuracy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/ann training vs validation loss.png}
+\caption{ANN Training vs Validation Loss}
+\label{ann training vs validation loss}
+\end{figure}
+
+The training curves show clear signs of overfitting. The training accuracy increases almost to 1.0, while validation accuracy stays low, hovering around 0.35–0.40 before dropping again. The loss curves show the same pattern—training loss falls close to zero while validation loss increases over time. This usually happens when the model has too many parameters for the size of the dataset.
+
+\begin{table}[H]
+\centering
+\caption{Model Performance Comparison(included ANN)}
+\label{tab:model_results}
+\rowcolors{2}{LightBlue}{white}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\hline
+XGBoost               & 0.981 & 0.983 & 0.981 & 0.981 \\
+Random Forest         & 0.963 & 0.963 & 0.963 & 0.963 \\
+SVM                   & 0.963 & 0.969 & 0.963 & 0.962 \\
+AdaBoost              & 0.889 & 0.898 & 0.889 & 0.890 \\
+Decision Tree         & 0.833 & 0.831 & 0.833 & 0.828 \\
+Naive Bayes           & 0.759 & 0.815 & 0.759 & 0.766 \\
+ANN                   & 0.278 & 0.285 & 0.278 & 0.257 \\
+\hline
+\end{tabular}
+\end{table}
+
+Overall the ANN performed significantly worse in compared to the classical models, achieving only 0.28 accuracy and a weighted F1-score of 0.26 while XGBoost model achieved 0.98 accuracy. The main reasons are the small dataset, the loss of temporal structure when flattening windows, and the model being too complex for the amount of data. A better deep learning approach for time-series (like a 1D CNN or LSTM) would likely perform better, but this basic ANN still serves as a useful baseline for comparison.
+
+
+\section{Advanced Modeling and Evaluation}
+\label{sec:Advanced Modeling}
+To evaluate our created models, we used the 80/20 split which we already showed to provide a baseline performance when subjects were mixed across training and testing sets and then we also used a LOSO evaluation which simulated a real-world scenario where the model must recognize the activity of a new unseen user.
+
+\subsection{\bf \it LOSO Evaluation}
+LOSO was applied by grouping the subject IDs as grouping variables in order to assess generalizations to new users. 
+\begin{table}[h]
+\centering
+\caption{LOSO Evaluation Results for Classical Machine Learning Models.}
+\label{tab:loso_results}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Accuracy (Mean)} & \textbf{Precision (Mean)} & \textbf{Recall (Mean)} & \textbf{F1-Macro (Mean)} \\ \hline
+SVM & 0.583& 0.510& 0.563& 0.528\\ \hline
+Random Forest & 0.583& 0.510& 0.563& 0.528\\ \hline
+Naive Bayes & 0.542& 0.462& 0.521& 0.479\\ \hline
+Decision Tree & 0.417& 0.339& 0.385& 0.354\\ \hline
+XGBoost & 0.729& 0.708& 0.708& 0.708\\ \hline
+AdaBoost & 0.146& 0.104& 0.125& 0.111\\ \hline
+\end{tabular}
+\end{table}
+As shown in Table~\ref{tab:loso_results}, the XGBoost model achieved the highest average F1-macro score of 0.708, followed by SVM and Random Forest with 0.528. This indicates that XGBoost performs well when applied to new, unseen subjects, handling inter-user variability effectively. 
+
+
+
+\subsection{\bf \it Confusion Matrix}
+We created a confusion matrix for the XGBoost model to further analyze the results.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{confusionMatrix_XG.png}
+\caption{Confusion Matrix of XGBoost (80/20 split). 
+The model shows near-perfect recognition for dynamic activities (WALKING, WALKING\_UPSTAIRS, WALKING\_DOWNSTAIRS),
+with minor confusion between static postures such as SITTING and STANDING.}
+\label{fig:confusion_matrix_rf}
+\end{figure}
+
+The confusion matrix findings show that the XGBoost model had high accuracy rates for most labeling, with the minor exceptions of standing and sitting. This is expected due to the static nature of both positions. All in all, these results confirm that XGBoost can effectively recognize most human activities while maintaining robustness across diverse movement types.
+
+\subsection{\bf \it Window Size Comparison}
+Ten window sizes (25–250 samples, equivalent to 0.25–2.5 seconds at 100~Hz) were evaluated using the SVM model to analyze how temporal segmentation affects classification performance.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{f1_window.png}
+\caption{F1-macro vs Window Size (80/20 split) using SVM.}
+\label{fig:window_size_split}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{loso_window.png}
+\caption{F1-macro vs Window Size (LOSO evaluation) using SVM.}
+\label{fig:window_size_loso}
+\end{figure}
+
+\section{Results and Discussion}
+\label{sec:RESULTS}
+
+\subsection{\bf \it Model Performance}
+Across all evaluated models, XGBoost achieved the best results with 98.2\% accuracy, 0.983 precision, and 0.981 F1-score, as shown in Table 4 of the report . Random Forest (0.963) and SVM (0.963) followed closely, and least is Decision Tree (0.833) and Naive Bayes (0.759). Meanwhile the ANN Model as a deep learning model performed significant worse in compared to the classical models, only achieved 0.28 in accuracy. The high performance of ensemble methods such as XGBoost and Random Forest suggests that combining multiple decision trees provides better generalization and handles mixed-frequency motion signals more effectively.
+
+\subsection{\bf \it Feature Importance and Activity Insights}
+The feature importance analysis (Figure 3) revealed that zero-crossing rate (ZCR\_Y), spectral entropy (X), and mean\_Y were the top three contributors to activity differentiation. These features reflect both time- and frequency-domain variations in the accelerometer signal, indicating that both amplitude and periodicity are key for identifying activity states. In contrast, dominant frequency features were the least informative, likely due to the non-periodic nature of many daily activities.
+
+\subsection{\bf \it Evaluation Across Users (LOSO Testing)}
+For user-independent testing, we used Leave-One-Subject-Out (LOSO) cross-validation. The XGBoost model generalized best under this setting, achieving an average accuracy of 0.729 and an F1-macro score of 0.708, outperforming all other models. Random Forest and SVM followed with an accuracy of 0.583 but showed greater variance across users (std = 0.391), indicating potential overfitting to individual motion patterns
+
+\subsection{\bf \it Window Size Analysis}
+Preliminary analysis (Tables 2-3) favored a 75-sample window as a balanced choice for capturing full motion cycles. However, subsequent model evaluations revealed that smaller windows can yield higher F1 scores, particularly under the 80/20 split. Windowing experiments seen in Section 8.2 showed that smaller windows improve responsiveness. A window size of 25 samples yielded the best F1-macro score (0.754), compared to 0.49 at 50 samples and 0.333 at 75 samples. This suggests a trade-off between capturing temporal context and maximizing responsiveness, depending on the target application (real-time vs. official recognition).
+
+\subsection{\bf \it Error Analysis and System Implications}
+Error analysis confirmed that most misclassifications occurred during transitions between sitting and standing, suggesting the need for longer or overlapping windows to capture micro-posture changes. Smaller windows helped detect dynamic activities but were more sensitive to noise, showing a clear trade-off that may benefit from adaptive windowing or additional gyroscope features in future work. 
+For the ANN model specifically, most errors came from confusing dynamic activities such as walking and stair movements. Because the ANN used flattened windows, it lost important temporal patterns needed to distinguish these motions, leading to low recall and noticeable overfitting during training. These findings suggest that more sequence-aware deep learning models—such as 1D CNNs or LSTMs—would likely handle raw sensor signals more effectively than a fully connected ANN. 
+Overall, the models demonstrated that smartphone-based activity recognition is viable for real-time monitoring with strong accuracy, supporting our proposed context-aware fitness reminder system while highlighting areas for future improvement.
+
+
+\section{Conclusion}
+\label{Conclusion}
+This progress phase successfully developed and validated a Human Activity Recognition (HAR) pipeline for a fitness reminder system. Using the UCI-HAR dataset and smartphone sensor data, we achieved high recognition accuracy (up to 0.981 with XGBoost) across six activities. The system effectively differentiates between active and sedentary behaviors, enabling personalized health reminders that adapt to user routines.
+
+\noindent Our experiments highlight that:
+\begin{itemize}
+    \item Ensemble models such as \textit{Random Forest} and \textit{XGBoost} outperform individual classifiers by capturing complex motion interactions.
+    \item Feature analysis confirms the importance of \textit{spectral entropy} and \textit{zero-crossing rate} for modeling activity transitions.
+    \item Smaller time windows enhance responsiveness for real-time applications.
+    \item Generalization remains a challenge, as leave-one-subject-out (LOSO) validation results show decreased accuracy when applied to unseen users.
+\end{itemize}
+
+\noindent Moving forward, we plan to:
+\begin{itemize}
+    \item Integrate adaptive learning to allow the model to continuously adjust reminders based on the user’s historical activity patterns.
+    \item Implement deep learning architectures (e.g., CNN-LSTM) to improve temporal understanding of movement.
+    \item Incorporate energy-efficient computation methods to reduce processing costs and extend mobile device battery life.
+\end{itemize}
+
+\noindent With these enhancements, the proposed fitness reminder system can evolve into a practical, real-time health intervention tool that not only tracks behavior but also encourages positive lifestyle changes through personalized, timely reminders.
+
+\subsection{Member Contributions}
+\label{sec:member_contributions}
+\begin{table}[H]
+\centering
+\caption{Member Contributions}
+\label{tab:member_contrib}
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Member} & \textbf{Contributions} \\ \hline
+Fawaaz Ahamed & Advanced Modeling and Evaluation \\ \hline
+Benny Chen & Data Exploration, Signal Processing, and Overleaf Introduction\\ \hline
+Zach Bernales & Windowing Strategies, Feature Extraction, and Overleaf Paper Formatting\\ \hline
+Dickson Voong & Feature Extraction \\ \hline
+Thi Dao Nguyen Pham & Evaluation and Overleaf Conclusion, ANN Model Application \\ \hline
+\end{tabular}
+\end{table}
+
+\end{document}
